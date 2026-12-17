@@ -88,6 +88,7 @@ SubLoom 面向个人与小团队自托管场景，将零散的手动节点与多
 ### 方式一：直接拉取公开多架构镜像（Docker Run）
 
 ```bash
+# 从 GHCR 拉取（也可替换为 Docker Hub 镜像：codecai/subloom:latest）
 docker run -d --name subloom \
   -p 8080:80 \
   -v $(pwd)/data:/data \
@@ -96,7 +97,7 @@ docker run -d --name subloom \
   ghcr.io/cc2028/subloom:latest
 ```
 
-> 首次启动未设置 `ADMIN_PASSWORD` 时，会自动生成 8 位随机管理员密码，可通过 `docker logs subloom` 或查看宿主机 `./data/data/.env` 获取。
+> 完整 Docker 参数说明与挂载指南见 [docs/dockerhub.md](docs/dockerhub.md)。首次启动未设置 `ADMIN_PASSWORD` 时，会自动生成 8 位随机管理员密码，可通过 `docker logs subloom` 或查看宿主机 `./data/data/.env` 获取。
 
 ### 方式二：使用 Docker Compose
 
@@ -115,7 +116,7 @@ docker compose up -d
 
 ### 方式三：自行构建并推送多架构镜像
 
-仓库内置 [.github/workflows/docker.yml](.github/workflows/docker.yml)，推送至 `main` 分支或发布 `v*` 标签时会自动构建 `linux/amd64` + `linux/arm64` 多架构镜像并推送至 `ghcr.io`。也可在本地使用 Buildx 交叉编译推送：
+仓库内置 [.github/workflows/docker.yml](.github/workflows/docker.yml)，推送至 `main` 分支或发布 `v*` 标签时会自动构建 `linux/amd64` + `linux/arm64` 多架构镜像并同时推送至 `ghcr.io` 与 Docker Hub（发布 `v*` 标签时还会自动创建 GitHub Release）。也可在本地使用 Buildx 交叉编译推送：
 
 ```bash
 docker buildx build \

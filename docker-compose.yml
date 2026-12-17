@@ -1,6 +1,8 @@
 services:
   subloom:
     image: ghcr.io/cc2028/subloom:latest
+    # 如需从 Docker Hub 拉取，可改用：
+    # image: codecai/subloom:latest
     # 如需本地源码构建，可注释上方 image 并启用下方 build：
     # build:
     #   context: .
