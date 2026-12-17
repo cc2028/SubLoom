@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SubLoom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var primary = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap';
+        var fallback = 'https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap';
+        var switched = false;
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = primary;
+        function useFallback() {
+          if (switched) return;
+          switched = true;
+          clearTimeout(timer);
+          if (link.parentNode) link.parentNode.removeChild(link);
+          var fb = document.createElement('link');
+          fb.rel = 'stylesheet';
+          fb.href = fallback;
+          document.head.appendChild(fb);
+        }
+        var timer = setTimeout(useFallback, 1500);
+        link.onload = function () {
+          clearTimeout(timer);
+        };
+        link.onerror = useFallback;
+        document.head.appendChild(link);
+      })();
+    </script>
+  </head>
+  <body class="bg-background text-foreground antialiased selection:bg-blue-500/20">
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+/tmp/
+
+# Runtime & Data
+/data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+
+# Backend (Go)
+/backend/bin/
+/backend/data/
+/backend/dist/
+/backend/logs/
+/backend/run/
+
+# Frontend (Node / Vite / TypeScript)
+*.tsbuildinfo
+/frontend/node_modules/
+/frontend/bin/
+/frontend/dist/
+/frontend/coverage/
+/frontend/.vite-ssg-temp/
+/frontend/playwright-report/
+/frontend/test-results/

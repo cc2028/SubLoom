@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+backend/bin
+backend/data
+backend/logs
+frontend/bin
+frontend/node_modules
+*.db
+*.db-shm
+*.db-wal
+*.log
+.DS_Store

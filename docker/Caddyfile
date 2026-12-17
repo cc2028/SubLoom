@@ -1,0 +1,26 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$CADDY_PORT:80} {
+	encode zstd gzip
+
+	@backend {
+		path /api /api/* /sub /sub/*
+	}
+
+	handle @backend {
+		reverse_proxy 127.0.0.1:{$PORT:7901} {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		root * /app/web
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		try_files {path} /index.html
+		file_server
+	}
+}

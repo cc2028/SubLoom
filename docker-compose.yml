@@ -1,0 +1,19 @@
+services:
+  subloom:
+    image: ghcr.io/cc2028/subloom:latest
+    # 如需本地源码构建，可注释上方 image 并启用下方 build：
+    # build:
+    #   context: .
+    #   args:
+    #     INCLUDE_MIHOMO: "false"
+    container_name: subloom
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/data
+    environment:
+      TZ: Asia/Shanghai
+      LOG_LEVEL: info
+      # ADMIN_PASSWORD: "your-password"
+      # DEFAULT_LISTEN_ADDR: "127.0.0.1"
