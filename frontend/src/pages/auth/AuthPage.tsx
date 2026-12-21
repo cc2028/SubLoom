@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { Radio, Lock, ArrowRight } from 'lucide-react'
+import { Lock, ArrowRight } from 'lucide-react'
 import { api, setAuthToken } from '@/api/client'
+import { BrandLogo } from '@/components/ui/brand-logo'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -40,9 +41,7 @@ export function AuthPage({ version, onAuthenticated }: AuthPageProps) {
     <div data-ui="登录页" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50/40 to-emerald-50/40 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-4">
       <Card data-ui="登录页/表单卡片" className="w-full max-w-md shadow-xl border-slate-200/80 dark:border-slate-800">
         <CardHeader className="space-y-3 text-center pb-4">
-          <div className="mx-auto h-12 w-12 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-md">
-            <Radio className="h-6 w-6" />
-          </div>
+          <BrandLogo className="mx-auto h-12 w-12 shadow-md rounded-xl" />
           <div>
             <CardTitle className="text-xl">登录 SubLoom</CardTitle>
             <CardDescription className="mt-1.5">轻量订阅聚合与多 SOCKS 出口管理后台</CardDescription>

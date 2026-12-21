@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="subloom-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#subloom-grad)" />
+  <path
+    d="M22 22c0-5 4.5-8 10-8h6c5 0 9 3.5 9 8.5 0 4.5-3 7.2-8.5 8.5l-13 3C20 35.3 17 38 17 42.5 17 47.5 21 50 26 50h6c5.5 0 10-3 10-8"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M18 22h28"
+    fill="none"
+    stroke="#a7f3d0"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+  <path
+    d="M18 42h28"
+    fill="none"
+    stroke="#bfdbfe"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+</svg>
