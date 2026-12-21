@@ -14,9 +14,9 @@ import {
   LogOut,
   Menu,
   X,
-  Radio,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { BrandLogo } from '@/components/ui/brand-logo'
 import { Button } from '@/components/ui/button'
 import { useTheme, type Theme } from './ThemeProvider'
 
@@ -99,9 +99,7 @@ export function AppShell({ children, version, onLogout }: AppShellProps) {
           ) : (
             <>
               <div className="flex items-center gap-2 min-w-0">
-                <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
-                  <Radio className="h-3.5 w-3.5" />
-                </div>
+                <BrandLogo className="h-7 w-7 shadow-sm rounded-lg" />
                 <div className="min-w-0">
                   <div className="font-semibold text-sm leading-tight truncate">SubLoom</div>
                 </div>
@@ -123,9 +121,7 @@ export function AppShell({ children, version, onLogout }: AppShellProps) {
           <aside className="relative z-10 w-52 bg-card border-r border-border flex flex-col h-full">
             <div className="h-14 flex items-center justify-between px-4 border-b border-border">
               <div className="flex items-center gap-2">
-                <div className="h-7 w-7 rounded-md bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white">
-                  <Radio className="h-4 w-4" />
-                </div>
+                <BrandLogo className="h-7 w-7 rounded-md" />
                 <span className="font-semibold text-sm">SubLoom</span>
               </div>
               <Button variant="ghost" size="icon" onClick={() => setMobileOpen(false)}>
