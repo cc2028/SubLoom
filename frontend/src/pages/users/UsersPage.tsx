@@ -1359,13 +1359,13 @@ export function UsersPage() {
           </DialogHeader>
           <div className="flex flex-col items-center gap-3 py-2">
             {/* Target selector */}
-            <div className="inline-flex rounded-lg border border-border bg-muted/40 p-1 text-xs">
+            <div className="inline-flex max-w-full items-stretch overflow-x-auto rounded-lg border border-border bg-muted/40 p-1 text-xs">
               {(
                 [
                   { id: 'auto', label: '默认' },
-                  { id: 'mihomo', label: 'Mihomo (?t=m)' },
-                  { id: 'singbox', label: 'Sing-box (?t=s)' },
-                  { id: 'v2ray', label: 'V2Ray / 小火箭 (?t=v)' },
+                  { id: 'mihomo', label: 'Mihomo', param: '(?t=m)' },
+                  { id: 'singbox', label: 'Sing-box', param: '(?t=s)' },
+                  { id: 'v2ray', label: 'V2Ray / 小火箭', param: '(?t=v)' },
                 ] as const
               ).map((opt) => (
                 <button
@@ -1373,13 +1373,18 @@ export function UsersPage() {
                   type="button"
                   onClick={() => setQrTarget(opt.id)}
                   className={cn(
-                    'px-3 py-1 rounded-md font-medium transition-colors',
+                    'flex shrink-0 flex-col items-center justify-center gap-0.5 whitespace-nowrap px-3 py-1.5 rounded-md font-medium leading-tight transition-colors',
                     qrTarget === opt.id
                       ? 'bg-background text-foreground shadow-sm'
                       : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  {opt.label}
+                  <span>{opt.label}</span>
+                  {'param' in opt && opt.param && (
+                    <span className="font-mono tabular-nums text-[11px] font-normal opacity-75">
+                      {opt.param}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
