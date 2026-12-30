@@ -117,6 +117,25 @@ docker compose up -d
 
 ---
 
+## 前置 Nginx 反向代理参考
+
+容器内 Caddy 已默认信任私网/回环代理网段（`private_ranges`）。如在宿主机使用 Nginx 作为前置反向代理，建议传递以下请求头以确保后台「拉取IP」与限流识别到客户端真实 IP（而非 `172.17.0.1`）：
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    # SSE 测速流式输出建议关闭缓冲
+    proxy_buffering off;
+    proxy_read_timeout 300s;
+}
+```
+
+---
+
 ## 免责声明
 
 本项目仅作为开源的代理配置聚合、分组编排与本地测试管理工具，不内置、不提供、不推荐任何代理节点或订阅服务。请严格遵守所在国家或地区的相关法律法规。

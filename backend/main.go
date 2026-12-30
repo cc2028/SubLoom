@@ -52,6 +52,9 @@ func main() {
 	slog.Info("prober initialized", "mode", status.Mode, "mihomo_available", status.MihomoAvailable)
 
 	r := gin.New()
+	if err := r.SetTrustedProxies(middleware.DefaultTrustedProxies()); err != nil {
+		slog.Warn("failed to set trusted proxies", "error", err)
+	}
 	r.Use(logger.GinSlogMiddleware(), gin.Recovery(), middleware.CORS(cfg.CORSOrigins))
 
 	h := handler.New(store, sched, prb)

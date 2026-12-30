@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"backend/internal/middleware"
 	"backend/internal/model"
 	"backend/internal/parser"
 	"backend/internal/prober"
@@ -369,7 +370,7 @@ func (h *Handler) DownloadMihomo(c *gin.Context) {
 	status, err := h.Prober.DownloadMihomo(c.Request.Context(), req)
 	if err != nil {
 		slog.Warn("mihomo download api returned error",
-			"client_ip", c.ClientIP(),
+			"client_ip", middleware.ClientIP(c),
 			"error", err,
 		)
 		c.JSON(http.StatusBadRequest, gin.H{

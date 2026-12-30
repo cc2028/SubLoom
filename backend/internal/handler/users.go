@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"backend/internal/compiler"
+	"backend/internal/middleware"
 	"backend/internal/model"
 	"backend/internal/repository"
 
@@ -854,7 +855,7 @@ func (h *Handler) ServePublicSubscription(c *gin.Context) {
 			pullPath = reqURI
 		}
 	}
-	clientIP := c.ClientIP()
+	clientIP := middleware.ClientIP(c)
 
 	var p model.User
 	if err := h.Store.DB.Where("short_id = ? AND enabled = ?", shortID, true).First(&p).Error; err != nil {

@@ -11,6 +11,8 @@ import (
 	"sync"
 	"time"
 
+	"backend/internal/middleware"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -88,7 +90,7 @@ func GinSlogMiddleware() gin.HandlerFunc {
 			slog.Int("status", status),
 			slog.String("method", c.Request.Method),
 			slog.String("path", c.Request.URL.Path),
-			slog.String("ip", c.ClientIP()),
+			slog.String("ip", middleware.ClientIP(c)),
 			slog.Duration("latency", latency),
 		}
 		if len(c.Errors) > 0 {

@@ -78,7 +78,7 @@ func NewRateLimiter(limit int, window time.Duration) *RateLimiter {
 
 func (rl *RateLimiter) Middleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		ip := c.ClientIP()
+		ip := ClientIP(c)
 		now := time.Now()
 
 		rl.mu.Lock()

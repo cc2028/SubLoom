@@ -131,14 +131,7 @@ func ExtractAndFilterInfoNodes(nodes []ParsedNode) ([]ParsedNode, *model.Subscri
 		isTrafficNode := strings.HasPrefix(normalized, "剩余流量:") ||
 			strings.HasPrefix(normalized, "可用流量:") ||
 			strings.HasPrefix(normalized, "流量剩余:")
-		isOtherInfoNode := strings.HasPrefix(normalized, "客服邮箱:") ||
-			strings.HasPrefix(normalized, "距离下次重置") ||
-			strings.HasPrefix(normalized, "下次重置") ||
-			strings.HasPrefix(normalized, "官网:") ||
-			strings.HasPrefix(normalized, "备用官网:") ||
-			strings.HasPrefix(normalized, "最新官网:") ||
-			strings.HasPrefix(normalized, "官方网站:") ||
-			strings.HasPrefix(lower, "官网:")
+		isOtherInfoNode := isAnnouncementInfoNode(normalized, lower)
 
 		if isExpireNode {
 			if ts := parseInfoDateToUnix(normalized); ts > 0 {
@@ -164,6 +157,55 @@ func ExtractAndFilterInfoNodes(nodes []ParsedNode) ([]ParsedNode, *model.Subscri
 		return filtered, nil
 	}
 	return filtered, &info
+}
+
+func isAnnouncementInfoNode(normalized, lower string) bool {
+	prefixes := []string{
+		"客服邮箱:",
+		"距离下次重置",
+		"下次重置",
+		"官网:",
+		"备用官网:",
+		"最新官网:",
+		"官方网站:",
+		"官方网址:",
+		"永久导航",
+		"最新导航",
+		"导航地址",
+		"永久地址",
+		"最新地址",
+		"备用地址",
+		"防失联",
+		"地址发布页",
+		"免翻墙网址",
+		"免翻墙地址",
+		"免翻墙官网",
+		"免翻墙导航",
+	}
+	for _, p := range prefixes {
+		if strings.HasPrefix(normalized, p) || strings.HasPrefix(lower, p) {
+			return true
+		}
+	}
+
+	compact := strings.ReplaceAll(lower, " ", "")
+	containsPhrases := []string{
+		"永久导航",
+		"免翻墙网址",
+		"免翻墙地址",
+		"节点超时需要打开dns覆写",
+		"打开dns覆写",
+		"免费套餐均不保证速率和连接",
+		"免费套餐均不保证",
+		"不保证速率和连接",
+		"地址发布页",
+	}
+	for _, phrase := range containsPhrases {
+		if strings.Contains(lower, phrase) || strings.Contains(compact, phrase) {
+			return true
+		}
+	}
+	return false
 }
 
 func parseInfoDateToUnix(text string) int64 {

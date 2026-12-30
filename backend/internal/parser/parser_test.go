@@ -221,12 +221,20 @@ func TestExtractAndFilterInfoNodes(t *testing.T) {
 		{Name: "距离下次重置剩余：8 天", Protocol: "ss", Server: "info.example.com", Port: 443},
 		{Name: "官网：example.com", Protocol: "ss", Server: "info.example.com", Port: 443},
 		{Name: "备用官网：backup.example.com", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "永久导航 xx.one", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "📢 永久导航：https://xx.one", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "免翻墙网址 xx.com", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "节点超时需要打开DNS覆写", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "⚠️ 节点超时需要打开 dns 覆写", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "免费套餐均不保证速率和连接", Protocol: "ss", Server: "info.example.com", Port: 443},
+		{Name: "防失联：xx.org", Protocol: "ss", Server: "info.example.com", Port: 443},
 		{Name: "香港 01", Protocol: "vless", Server: "hk1.example.com", Port: 443, AutoRegion: "HK"},
+		{Name: "日本 02 DNS优化", Protocol: "vless", Server: "jp2.example.com", Port: 443, AutoRegion: "JP"},
 	}
 
 	filtered, info := ExtractAndFilterInfoNodes(input)
-	if len(filtered) != 1 || filtered[0].Name != "香港 01" {
-		t.Fatalf("expected only real node '香港 01', got %+v", filtered)
+	if len(filtered) != 2 || filtered[0].Name != "香港 01" || filtered[1].Name != "日本 02 DNS优化" {
+		t.Fatalf("expected only real nodes '香港 01' and '日本 02 DNS优化', got %+v", filtered)
 	}
 	if info == nil {
 		t.Fatal("expected parsed SubscriptionUserinfo, got nil")
